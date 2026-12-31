@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Sharing Lab — ทดลองแบ่งให้เท่ากัน | SATI × SATY</title>
+<style>
+  :root {
+    --primary: #DB2777;
+    --primary-hover: #BE185D;
+    --primary-soft: #FCE7F3;
+    --primary-tint: #FFF5F9;
+    --bg: #FFFBFD;
+    --surface: #FFFFFF;
+    --text: #1F2937;
+    --text-muted: #6B7280;
+    --border: #E5E7EB;
+    --border-pink: #F9A8D4;
+    --success: #059669;
+    --success-soft: #ECFDF5;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+    --shadow-sm: 0 1px 3px rgba(31, 41, 55, 0.06);
+    --shadow-md: 0 6px 20px rgba(31, 41, 55, 0.07);
+    --shadow-pink: 0 6px 18px rgba(219, 39, 119, 0.16);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sarabun', 'Noto Sans Thai', 'Prompt', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: inherit;
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  /* App Shell */
+  .app-shell {
+    max-width: 980px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 14px 16px 20px;
+  }
+
+  /* Top Bar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    color: var(--text);
+  }
+
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .progress-wrap {
+    flex: 1;
+    min-width: 140px;
+    max-width: 280px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 7px;
+    background: #F3F4F6;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  .progress-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.18s, border-color 0.18s, color 0.18s;
+  }
+
+  .icon-btn:hover {
+    background: var(--primary-tint);
+    border-color: var(--border-pink);
+    color: var(--primary);
+  }
+
+  .icon-btn.active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .icon-btn svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Main Stage Card */
+  .stage-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+
+  .stage-body {
+    flex: 1;
+    padding: 24px 24px 20px;
+    animation: fadeIn 0.25s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Mission Header */
+  .mission-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .mission-kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  .mission-title {
+    margin: 0 0 4px;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .mission-desc {
+    margin: 0;
+    font-size: 15px;
+    color: var(--text-muted);
+  }
+
+  .stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: var(--radius-md);
+    background: var(--primary-tint);
+    border: 1px solid var(--border-pink);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .stat-pill strong {
+    font-size: 18px;
+    color: var(--primary);
+  }
+
+  /* Hint Banner */
+  .hint-box {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background: var(--primary-tint);
+    border: 1px solid var(--border-pink);
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+
+  .hint-box.show {
+    display: flex;
+  }
+
+  /* Start Screen */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 28px 12px 24px;
+    max-width: 660px;
+    margin: 0 auto;
+  }
+
+  .hero-title {
+    margin: 0;
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .hero-sub {
+    margin: 4px 0 22px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .hero-visual {
+    width: 100%;
+    padding: 22px 16px;
+    border-radius: var(--radius-lg);
+    background: var(--primary-tint);
+    border: 1px solid var(--border-pink);
+    margin-bottom: 22px;
+  }
+
+  .hero-plates {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .hero-plate-mini {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hero-plate-mini span {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .hero-desc {
+    margin: 0 0 26px;
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 520px;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    font-weight: 700;
+    transition: transform 0.12s ease, background 0.18s, border-color 0.18s, box-shadow 0.18s;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #FFFFFF;
+    box-shadow: var(--shadow-pink);
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-hover);
+  }
+
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover {
+    background: #F9FAFB;
+    border-color: #D1D5DB;
+  }
+
+  .btn-soft {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border-pink);
+  }
+
+  .btn-soft:hover {
+    background: #FBCFE8;
+  }
+
+  .btn-sm {
+    padding: 8px 14px;
+    font-size: 13px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Bottom Navigation Bar */
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+    background: #FAFAFB;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .nav-status {
+    flex: 1;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    min-width: 160px;
+  }
+
+  .nav-status.done {
+    color: var(--primary);
+  }
+
+  /* Plates Grid */
+  .plates-grid {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .plates-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .plates-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .plates-grid.cols-5 { grid-template-columns: repeat(5, 1fr); }
+  .plates-grid.cols-6 { grid-template-columns: repeat(6, 1fr); }
+
+  .plate-card {
+    position: relative;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px 10px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s, transform 0.15s;
+    user-select: none;
+  }
+
+  .plate-card.interactive {
+    cursor: pointer;
+  }
+
+  .plate-card.interactive:hover {
+    border-color: var(--border-pink);
+  }
+
+  .plate-card.target-highlight {
+    border-color: var(--primary);
+    background: var(--primary-tint);
+    box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.12);
+  }
+
+  .plate-card.pink-outline {
+    border-color: var(--primary);
+    background: var(--primary-tint);
+    box-shadow: 0 0 0 2px rgba(219, 39, 119, 0.14);
+  }
+
+  .person-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .person-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .plate-tag {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--primary);
+    color: #fff;
+  }
+
+  /* Cookie Dish */
+  .dish {
+    width: 100%;
+    min-height: 112px;
+    border-radius: 16px;
+    background: #F9FAFB;
+    border: 1.5px solid #E5E7EB;
+    padding: 10px 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    align-content: center;
+    gap: 6px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .plate-card.pink-outline .dish,
+  .plate-card.target-highlight .dish {
+    background: #FFFFFF;
+    border-color: var(--border-pink);
+  }
+
+  .cookie-btn {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    touch-action: none;
+  }
+
+  .cookie-btn.movable {
+    cursor: grab;
+  }
+
+  .cookie-btn.movable:hover {
+    transform: scale(1.12);
+  }
+
+  .cookie-btn.selected {
+    transform: scale(1.22);
+    box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.35);
+    z-index: 2;
+  }
+
+  .cookie-count {
+    margin-top: 8px;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.1;
+  }
+
+  .cookie-unit {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  /* Equal-Scale Bar */
+  .bar-track {
+    width: 100%;
+    height: 8px;
+    background: #F3F4F6;
+    border-radius: 999px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: #9CA3AF;
+    border-radius: 999px;
+    transition: width 0.3s ease, background 0.25s ease;
+  }
+
+  .plate-card.pink-outline .bar-fill,
+  .bar-fill.pink {
+    background: var(--primary);
+  }
+
+  /* Closed Box (Mission 1) */
+  .box-btn {
+    width: 100%;
+    min-height: 112px;
+    border-radius: 16px;
+    background: var(--primary-tint);
+    border: 1.5px dashed var(--border-pink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    transition: transform 0.15s, background 0.18s;
+  }
+
+  .box-btn:hover {
+    background: var(--primary-soft);
+    transform: translateY(-2px);
+  }
+
+  /* Drag Ghost */
+  .drag-ghost {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    width: 38px;
+    height: 38px;
+    transform: translate(-50%, -50%) scale(1.18);
+    filter: drop-shadow(0 6px 10px rgba(31, 41, 55, 0.2));
+  }
+
+  /* Info / Feedback / Comparison Panels */
+  .panel {
+    background: #FAFAFB;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    margin-top: 14px;
+  }
+
+  .panel.pink {
+    background: var(--primary-tint);
+    border-color: var(--border-pink);
+  }
+
+  .panel-title {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 10px;
+  }
+
+  .compare-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+  }
+
+  .compare-card.after {
+    border-color: var(--border-pink);
+  }
+
+  .compare-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .compare-card.after .compare-label {
+    color: var(--primary);
+  }
+
+  .mini-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .mini-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .mini-bar-bg {
+    flex: 1;
+    height: 8px;
+    background: #F3F4F6;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .mini-bar-val {
+    height: 100%;
+    border-radius: 999px;
+    background: #9CA3AF;
+  }
+
+  .mini-bar-val.pink {
+    background: var(--primary);
+  }
+
+  /* Choice Cards */
+  .choices-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+
+  .choice-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    transition: border-color 0.18s, background 0.18s, transform 0.12s;
+  }
+
+  .choice-card:hover {
+    border-color: var(--border-pink);
+    background: var(--primary-tint);
+  }
+
+  .choice-card.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .choice-card.correct {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .choice-card.wrong {
+    border-color: #FCA5A5;
+    background: #FEF2F2;
+    color: #B91C1C;
+  }
+
+  /* Action Row */
+  .action-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Summary List */
+  .discovery-list {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 22px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .discovery-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .check-dot {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--primary-soft);
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    margin-top: 1px;
+  }
+
+  .toast {
+    display: none;
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    background: var(--success-soft);
+    border: 1px solid #A7F3D0;
+    color: var(--success);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .toast.show {
+    display: block;
+  }
+
+  /* Responsive */
+  @media (max-width: 760px) {
+    .app-shell { padding: 10px 10px 16px; }
+    .stage-body { padding: 16px 14px; }
+    .hero-title { font-size: 30px; }
+    .hero-plates { grid-template-columns: repeat(2, 1fr); }
+    .plates-grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
+    .plates-grid.cols-5 { grid-template-columns: repeat(2, 1fr); }
+    .plates-grid.cols-6 { grid-template-columns: repeat(3, 1fr); }
+    .compare-grid { grid-template-columns: 1fr; }
+    .mission-title { font-size: 19px; }
+    .nav-bar { padding: 12px 14px; }
+    .nav-status { order: -1; width: 100%; }
+    .icon-btn span { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell" id="appShell">
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">SATI × SATY</span>
+      <span>Sharing Lab</span>
+    </div>
+
+    <div class="progress-wrap" id="progressWrap" style="display:none;">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <span class="progress-label" id="progressLabel">ภารกิจ 1/6</span>
+    </div>
+
+    <div class="toolbar">
+      <button class="icon-btn" id="btnHint" title="คำใบ้" style="display:none;">
+        <svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+        <span>คำใบ้</span>
+      </button>
+      <button class="icon-btn" id="btnResetMission" title="เริ่มภารกิจใหม่" style="display:none;">
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>เริ่มใหม่</span>
+      </button>
+      <button class="icon-btn" id="btnSound" title="เปิด–ปิดเสียง">
+        <svg id="soundIconOn" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+        <svg id="soundIconOff" viewBox="0 0 24 24" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+      </button>
+      <button class="icon-btn" id="btnFullscreen" title="เต็มหน้าจอ">
+        <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Stage -->
+  <main class="stage-card">
+    <div class="stage-body" id="stageBody"></div>
+
+    <!-- Bottom Navigation Bar (Shown on Missions 1-6) -->
+    <footer class="nav-bar" id="navBar" style="display:none;">
+      <button class="btn btn-secondary" id="btnPrev">← ย้อนกลับ</button>
+      <div class="nav-status" id="navStatus"></div>
+      <button class="btn btn-primary" id="btnNext">ถัดไป →</button>
+    </footer>
+  </main>
+</div>
+
+<script>
+(() => {
+  /* ---------------- Sound Engine (Web Audio API) ---------------- */
+  const Sound = (() => {
+    let ctx = null;
+    let enabled = true;
+
+    function getCtx() {
+      if (!enabled) return null;
+      try {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          ctx = new AC();
+        }
+        if (ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function tone(freq, duration, type = 'sine', gainVal = 0.06, delay = 0) {
+      const c = getCtx();
+      if (!c) return;
+      try {
+        const now = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch (e) {}
+    }
+
+    return {
+      isEnabled: () => enabled,
+      toggle: () => { enabled = !enabled; return enabled; },
+      click: () => tone(520, 0.05, 'sine', 0.04),
+      pop: () => tone(640, 0.08, 'triangle', 0.06),
+      whoosh: () => {
+        const c = getCtx();
+        if (!c) return;
+        try {
+          const now = c.currentTime;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(320, now);
+          osc.frequency.exponentialRampToValueAtTime(540, now + 0.09);
+          gain.gain.setValueAtTime(0.03, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(now);
+          osc.stop(now + 0.11);
+        } catch (e) {}
+      },
+      snap: () => tone(440, 0.06, 'triangle', 0.06),
+      chime: () => {
+        tone(587.33, 0.14, 'sine', 0.06, 0);
+        tone(783.99, 0.18, 'sine', 0.06, 0.09);
+      },
+      complete: () => {
+        tone(523.25, 0.12, 'sine', 0.06, 0);
+        tone(659.25, 0.12, 'sine', 0.06, 0.09);
+        tone(783.99, 0.22, 'sine', 0.07, 0.18);
+      }
+    };
+  })();
+
+  /* ---------------- SVG Illustrations ---------------- */
+  function cookieSVG(size = 28) {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 36 36" aria-hidden="true">
+      <circle cx="18" cy="18" r="15.5" fill="#F3D2B3" stroke="#C88D55" stroke-width="2"/>
+      <circle cx="12.5" cy="13" r="2.2" fill="#6D4428"/>
+      <circle cx="22.5" cy="12" r="1.9" fill="#6D4428"/>
+      <circle cx="18" cy="19.5" r="2.3" fill="#6D4428"/>
+      <circle cx="12" cy="23" r="1.8" fill="#6D4428"/>
+      <circle cx="24" cy="22.5" r="2.1" fill="#6D4428"/>
+    </svg>`;
+  }
+
+  function avatarSVG(index) {
+    const colors = ['#FCE7F3', '#E0F2FE', '#EDE9FE', '#DCFCE7', '#FEF3C7', '#F3E8FF'];
+    const hair = ['#374151', '#4B5563', '#1F2937', '#334155', '#374151', '#4B5563'];
+    const bg = colors[index % colors.length];
+    const h = hair[index % hair.length];
+    return `<svg width="28" height="28" viewBox="0 0 36 36" aria-hidden="true">
+      <circle cx="18" cy="18" r="17" fill="${bg}" stroke="#E5E7EB" stroke-width="1.2"/>
+      <circle cx="18" cy="14" r="6" fill="#FDE2CF"/>
+      <path d="M12 13.5c0-4 2.5-6.5 6-6.5s6 2.5 6 6.5c-1.8-1.8-4-2.5-6-2.5s-4.2.7-6 2.5z" fill="${h}"/>
+      <path d="M9.5 30c1.4-4.8 4.6-7.2 8.5-7.2s7.1 2.4 8.5 7.2" fill="#DB2777" opacity="0.82"/>
+    </svg>`;
+  }
+
+  function boxSVG() {
+    return `<svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+      <rect x="8" y="18" width="32" height="22" rx="4" fill="#FFFFFF" stroke="#DB2777" stroke-width="2"/>
+      <rect x="6" y="12" width="36" height="8" rx="3" fill="#FCE7F3" stroke="#DB2777" stroke-width="2"/>
+      <line x1="24" y1="12" x2="24" y2="40" stroke="#DB2777" stroke-width="2"/>
+      <path d="M24 12c-3-4-8-4-8-1s5 3 8 1zm0 0c3-4 8-4 8-1s-5 3-8 1z" fill="#FCE7F3" stroke="#DB2777" stroke-width="1.8"/>
+    </svg>`;
+  }
+
+  /* ---------------- Global State ---------------- */
+  const PEOPLE_NAMES = ['คนที่ 1', 'คนที่ 2', 'คนที่ 3', 'คนที่ 4', 'คนที่ 5', 'คนที่ 6'];
+
+  function createInitialState() {
+    return {
+      screen: 0, // 0 = Start, 1..6 = Missions, 7 = Summary
+      showHint: false,
+      selectedCookie: null, // { plateIndex }
+      finished: false,
+
+      m1: {
+        counts: [2, 4, 8, 6],
+        opened: [false, false, false, false],
+        step: 'open', // 'open' -> 'max' -> 'min' -> 'done'
+        maxSelected: null,
+        minSelected: null,
+        feedback: ''
+      },
+
+      m2: {
+        plates: [2, 4, 8, 6],
+        done: false
+      },
+
+      m3: {
+        prediction: null,
+        phase: 'predict', // 'predict' | 'experiment'
+        plates: [3, 5, 7, 9, 6],
+        done: false
+      },
+
+      m4: {
+        scenario: null, // 'add' | 'sub' | 'move'
+        prediction: null, // 'up' | 'down' | 'same'
+        plates: [5, 5, 5, 5],
+        target: 5,
+        completedScenarios: {},
+        equalized: false
+      },
+
+      m5: {
+        people: 4,
+        plates: [24, 0, 0, 0],
+        distributing: false,
+        testedCounts: {},
+        answer: null,
+        feedback: '',
+        done: false
+      },
+
+      m6: {
+        qIndex: 0,
+        answers: [null, null, null],
+        wrongAttempts: [0, 0, 0],
+        showExplain: [false, false, false],
+        done: false
+      }
+    };
+  }
+
+  let state = createInitialState();
+  let navLock = false;
+  let m5Timer = null;
+
+  const HINTS = {
+    1: 'แตะเปิดกล่องให้ครบทั้ง 4 กล่อง แล้วสังเกตตัวเลขเพื่อเลือกจานที่มีคุกกี้มากที่สุด (8 ชิ้น) และน้อยที่สุด (2 ชิ้น)',
+    2: 'ลองย้ายคุกกี้จากจานที่มีมากไปยังจานที่มีน้อย (ลากวาง หรือแตะคุกกี้แล้วแตะจานปลายทาง)',
+    3: 'เลือกจำนวนที่คาดการณ์ก่อน จากนั้นย้ายคุกกี้จากจานที่มีมากไปจานที่มีน้อยจนทั้ง 5 จานมีจำนวนเท่ากัน',
+    4: 'เลือกสถานการณ์ที่ต้องการทดลอง คาดการณ์แนวโน้ม แล้วลองแบ่งคุกกี้ให้เท่ากัน หรือกดปุ่มจัดแบ่งอัตโนมัติ',
+    5: 'ลองสลับจำนวนคนเป็น 3, 4 และ 6 คน แล้วกดกระจายคุกกี้เพื่อเปรียบเทียบจำนวนที่แต่ละคนได้รับ',
+    6: 'นึกย้อนถึงผลการทดลองที่ผ่านมา: การย้ายไม่เปลี่ยนผลรวม เพิ่มคุกกี้ทำให้ได้มากขึ้น และเพิ่มคนทำให้ได้น้อยลง'
+  };
+
+  /* ---------------- DOM References ---------------- */
+  const stageBody = document.getElementById('stageBody');
+  const navBar = document.getElementById('navBar');
+  const navStatus = document.getElementById('navStatus');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const progressWrap = document.getElementById('progressWrap');
+  const progressFill = document.getElementById('progressFill');
+  const progressLabel = document.getElementById('progressLabel');
+  const btnHint = document.getElementById('btnHint');
+  const btnResetMission = document.getElementById('btnResetMission');
+  const btnSound = document.getElementById('btnSound');
+  const soundIconOn = document.getElementById('soundIconOn');
+  const soundIconOff = document.getElementById('soundIconOff');
+  const btnFullscreen = document.getElementById('btnFullscreen');
+
+  /* ---------------- Helpers ---------------- */
+  function clearTimers() {
+    if (m5Timer) {
+      clearInterval(m5Timer);
+      m5Timer = null;
+      state.m5.distributing = false;
+    }
+  }
+
+  function isMissionComplete(screen) {
+    if (screen === 1) return state.m1.step === 'done';
+    if (screen === 2) return state.m2.plates.every(v => v === 5);
+    if (screen === 3) return state.m3.phase === 'experiment' && state.m3.plates.every(v => v === 6);
+    if (screen === 4) return Object.keys(state.m4.completedScenarios).length > 0;
+    if (screen === 5) return state.m5.done;
+    if (screen === 6) return state.m6.done;
+    return true;
+  }
+
+  function getStatusMessage(screen) {
+    if (isMissionComplete(screen)) {
+      return { text: 'ทำภารกิจครบแล้ว กดถัดไปได้เลย', done: true };
+    }
+    const msgs = {
+      1: 'เปิดกล่องและเลือกจานมากสุด–น้อยสุด (หรือกดถัดไปเพื่อข้าม)',
+      2: 'แบ่งคุกกี้ให้ทุกจานเท่ากัน (หรือกดถัดไปเพื่อข้าม)',
+      3: 'คาดการณ์และทดลองแบ่งคุกกี้ (หรือกดถัดไปเพื่อข้าม)',
+      4: 'ทดลองอย่างน้อย 1 สถานการณ์ (หรือกดถัดไปเพื่อข้าม)',
+      5: 'ทดลองเปลี่ยนจำนวนคนและตอบคำถาม (หรือกดถัดไปเพื่อข้าม)',
+      6: 'ตอบคำถามให้ครบทั้ง 3 ข้อ (หรือกดถัดไปเพื่อข้าม)'
+    };
+    return { text: msgs[screen] || '', done: false };
+  }
+
+  /* ---------------- Central Navigation Controller ---------------- */
+  function goToScreen(target) {
+    if (navLock) return;
+    navLock = true;
+    clearTimers();
+    state.selectedCookie = null;
+    state.showHint = false;
+    state.screen = Math.max(0, Math.min(7, target));
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => { navLock = false; }, 160);
+  }
+
+  function updateChrome() {
+    const s = state.screen;
+    const inMission = s >= 1 && s <= 6;
+
+    progressWrap.style.display = inMission ? 'flex' : 'none';
+    btnHint.style.display = inMission ? 'inline-flex' : 'none';
+    btnResetMission.style.display = inMission ? 'inline-flex' : 'none';
+    navBar.style.display = inMission ? 'flex' : 'none';
+
+    btnHint.classList.toggle('active', state.showHint);
+
+    if (inMission) {
+      progressFill.style.width = `${(s / 6) * 100}%`;
+      progressLabel.textContent = `ภารกิจ ${s}/6`;
+
+      const complete = isMissionComplete(s);
+      const status = getStatusMessage(s);
+      navStatus.textContent = status.text;
+      navStatus.className = 'nav-status' + (status.done ? ' done' : '');
+
+      // ปุ่มถัดไปเปิดใช้งานเสมอเพื่อให้ข้ามภารกิจได้ตลอดเวลา
+      btnNext.disabled = false;
+      if (complete) {
+        btnNext.className = 'btn btn-primary';
+        btnNext.textContent = s === 6 ? 'ดูสรุปผลการสำรวจ →' : 'ถัดไป →';
+      } else {
+        btnNext.className = 'btn btn-soft';
+        btnNext.textContent = s === 6 ? 'ข้ามไปหน้าสรุป →' : 'ข้ามภารกิจ / ถัดไป →';
+      }
+    }
+  }
+
+  /* ---------------- Pointer Drag & Tap-to-Move System ---------------- */
+  let dragState = null;
+
+  function attachCookieInteractions(platesArr, onMove, maxScale) {
+    const plateEls = stageBody.querySelectorAll('.plate-card[data-plate]');
+
+    plateEls.forEach(plateEl => {
+      const targetIdx = Number(plateEl.dataset.plate);
+
+      // Tap on plate to drop selected cookie
+      plateEl.addEventListener('click', (e) => {
+        if (e.target.closest('.cookie-btn')) return;
+        if (state.selectedCookie !== null && state.selectedCookie.plateIndex !== targetIdx) {
+          const fromIdx = state.selectedCookie.plateIndex;
+          state.selectedCookie = null;
+          if (platesArr[fromIdx] > 0) {
+            onMove(fromIdx, targetIdx);
+          }
+        }
+      });
+    });
+
+    const cookieEls = stageBody.querySelectorAll('.cookie-btn.movable');
+    cookieEls.forEach(btn => {
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        const fromIdx = Number(btn.dataset.plate);
+        const startX = e.clientX;
+        const startY = e.clientY;
+        let moved = false;
+        let ghost = null;
+
+        function onPointerMove(ev) {
+          const dx = ev.clientX - startX;
+          const dy = ev.clientY - startY;
+          if (!moved && Math.hypot(dx, dy) > 8) {
+            moved = true;
+            Sound.whoosh();
+            ghost = document.createElement('div');
+            ghost.className = 'drag-ghost';
+            ghost.innerHTML = cookieSVG(38);
+            document.body.appendChild(ghost);
+          }
+          if (moved && ghost) {
+            ghost.style.left = ev.clientX + 'px';
+            ghost.style.top = ev.clientY + 'px';
+            plateEls.forEach(el => {
+              const r = el.getBoundingClientRect();
+              const inside = ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom;
+              el.classList.toggle('target-highlight', inside && Number(el.dataset.plate) !== fromIdx);
+            });
+          }
+        }
+
+        function onPointerUp(ev) {
+          window.removeEventListener('pointermove', onPointerMove);
+          window.removeEventListener('pointerup', onPointerUp);
+          window.removeEventListener('pointercancel', onPointerUp);
+
+          plateEls.forEach(el => el.classList.remove('target-highlight'));
+          if (ghost) {
+            ghost.remove();
+            ghost = null;
+          }
+
+          if (moved) {
+            let droppedIdx = null;
+            plateEls.forEach(el => {
+              const r = el.getBoundingClientRect();
+              if (ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom) {
+                droppedIdx = Number(el.dataset.plate);
+              }
+            });
+            state.selectedCookie = null;
+            if (droppedIdx !== null && droppedIdx !== fromIdx && platesArr[fromIdx] > 0) {
+              onMove(fromIdx, droppedIdx);
+            }
+          } else {
+            // Treat as tap
+            if (state.selectedCookie && state.selectedCookie.plateIndex === fromIdx) {
+              state.selectedCookie = null;
+              Sound.click();
+              render();
+            } else if (state.selectedCookie && state.selectedCookie.plateIndex !== fromIdx) {
+              const prevFrom = state.selectedCookie.plateIndex;
+              state.selectedCookie = null;
+              if (platesArr[prevFrom] > 0) {
+                onMove(prevFrom, fromIdx);
+              }
+            } else {
+              state.selectedCookie = { plateIndex: fromIdx };
+              Sound.pop();
+              render();
+            }
+          }
+        }
+
+        window.addEventListener('pointermove', onPointerMove);
+        window.addEventListener('pointerup', onPointerUp);
+        window.addEventListener('pointercancel', onPointerUp);
+      });
+    });
+  }
+
+  /* ---------------- Renderers ---------------- */
+  function renderHintBanner() {
+    const text = HINTS[state.screen];
+    if (!text) return '';
+    return `<div class="hint-box ${state.showHint ? 'show' : ''}">
+      <strong style="color:var(--primary);">คำใบ้:</strong>
+      <span>${text}</span>
+    </div>`;
+  }
+
+  function renderInteractivePlates(plates, maxScale, isEqualized) {
+    const colsClass = plates.length === 3 ? 'cols-3' : plates.length === 5 ? 'cols-5' : plates.length === 6 ? 'cols-6' : 'cols-4';
+    return `<div class="plates-grid ${colsClass}">
+      ${plates.map((count, idx) => {
+        const isSelectedPlate = state.selectedCookie && state.selectedCookie.plateIndex === idx;
+        const pct = Math.min(100, (count / maxScale) * 100);
+        let cookiesHtml = '';
+        for (let i = 0; i < count; i++) {
+          const sel = isSelectedPlate && i === count - 1 ? 'selected' : '';
+          cookiesHtml += `<button type="button" class="cookie-btn movable ${sel}" data-plate="${idx}" aria-label="คุกกี้จานที่ ${idx + 1}">${cookieSVG(28)}</button>`;
+        }
+        return `<div class="plate-card interactive ${isEqualized ? 'pink-outline' : ''} ${state.selectedCookie && !isSelectedPlate ? 'can-drop' : ''}" data-plate="${idx}">
+          <div class="person-row">
+            ${avatarSVG(idx)}
+            <span class="person-name">${PEOPLE_NAMES[idx]}</span>
+          </div>
+          <div class="dish">${cookiesHtml || '<span style="font-size:12px;color:#9CA3AF;">ว่าง</span>'}</div>
+          <div class="cookie-count">${count} <span class="cookie-unit">ชิ้น</span></div>
+          <div class="bar-track"><div class="bar-fill ${isEqualized ? 'pink' : ''}" style="width:${pct}%"></div></div>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }
+
+  /* Screen 0: Start */
+  function renderStart() {
+    const sample = [2, 4, 8, 6];
+    stageBody.innerHTML = `
+      <div class="hero">
+        <h1 class="hero-title">Sharing Lab</h1>
+        <p class="hero-sub">ทดลองแบ่งให้เท่ากัน</p>
+        <div class="hero-visual">
+          <div class="hero-plates">
+            ${sample.map((n, i) => `
+              <div class="hero-plate-mini">
+                <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-height:56px;align-content:center;">
+                  ${Array.from({ length: n }, () => cookieSVG(22)).join('')}
+                </div>
+                <span>${n} ชิ้น</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <p class="hero-desc">ลองแบ่งคุกกี้ให้ทุกคนได้รับเท่ากัน แล้วสำรวจว่าจะเกิดอะไรขึ้นกับจำนวนคุกกี้ทั้งหมด</p>
+        <button class="btn btn-primary" id="btnStart" style="padding:14px 34px;font-size:16px;">เริ่มกิจกรรม →</button>
+      </div>
+    `;
+    document.getElementById('btnStart').addEventListener('click', () => {
+      Sound.click();
+      goToScreen(1);
+    });
+  }
+
+  /* Mission 1: Open Boxes & Explore */
+  function renderMission1() {
+    const m = state.m1;
+    const allOpened = m.opened.every(Boolean);
+    const total = m.opened.reduce((sum, isOpen, i) => sum + (isOpen ? m.counts[i] : 0), 0);
+
+    let promptHtml = '';
+    if (!allOpened) {
+      promptHtml = `<p class="panel-title" style="margin:0;">แตะที่กล่องแต่ละใบเพื่อเปิดดูจำนวนคุกกี้ของทุกคน</p>`;
+    } else if (m.step === 'max') {
+      promptHtml = `<p class="panel-title" style="margin:0;color:var(--primary);">คำถามที่ 1: แตะเลือกจานที่มีคุกกี้ <u>มากที่สุด</u></p>`;
+    } else if (m.step === 'min') {
+      promptHtml = `<p class="panel-title" style="margin:0;color:var(--primary);">คำถามที่ 2: แตะเลือกจานที่มีคุกกี้ <u>น้อยที่สุด</u></p>`;
+    } else {
+      promptHtml = `<p class="panel-title" style="margin:0;color:var(--primary);">เยี่ยมมาก! จานที่มีมากที่สุดคือ 8 ชิ้น และน้อยที่สุดคือ 2 ชิ้น รวมทั้งหมด 20 ชิ้น</p>`;
+    }
+
+    stageBody.innerHTML = `
+      <div class="mission-head">
+        <div>
+          <span class="mission-kicker">ภารกิจที่ 1</span>
+          <h2 class="mission-title">เปิดกล่องและสำรวจข้อมูล</h2>
+          <p class="mission-desc">เปิดกล่องคุกกี้ของทั้ง 4 คน เพื่อสำรวจความแตกต่างของจำนวนคุกกี้</p>
+        </div>
+        <div class="stat-pill">รวมทั้งหมด <strong>${total}</strong> ชิ้น</div>
+      </div>
+      ${renderHintBanner()}
+      <div class="plates-grid cols-4">
+        ${m.counts.map((count, i) => {
+          const opened = m.opened[i];
+          const isMax = m.maxSelected === i;
+          const isMin = m.minSelected === i;
+          const tag = isMax ? '<span class="plate-tag">มากที่สุด</span>' : isMin ? '<span class="plate-tag">น้อยที่สุด</span>' : '';
+          return `<div class="plate-card interactive ${isMax || isMin ? 'pink-outline' : ''}" data-m1-card="${i}">
+            ${tag}
+            <div class="person-row">
+              ${avatarSVG(i)}
+              <span class="person-name">${PEOPLE_NAMES[i]}</span>
+            </div>
+            ${opened ? `
+              <div class="dish">${Array.from({ length: count }, () => cookieSVG(26)).join('')}</div>
+              <div class="cookie-count">${count} <span class="cookie-unit">ชิ้น</span></div>
+              <div class="bar-track"><div class="bar-fill ${isMax || isMin ? 'pink' : ''}" style="width:${(count / 10) * 100}%"></div></div>
+            ` : `
+              <button type="button" class="box-btn" data-open-box="${i}">
+                ${boxSVG()}
+                <span>แตะเพื่อเปิดกล่อง</span>
+              </button>
+              <div class="cookie-count" style="color:#D1D5DB;">?</div>
+              <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+            `}
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="panel ${m.step === 'done' ? 'pink' : ''}">
+        ${promptHtml}
+        ${m.feedback ? `<p style="margin:6px 0 0;font-size:14px;color:var(--text-muted);">${m.feedback}</p>` : ''}
+      </div>
+    `;
+
+    stageBody.querySelectorAll('[data-open-box]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const idx = Number(btn.dataset.openBox);
+        m.opened[idx] = true;
+        Sound.pop();
+        if (m.opened.every(Boolean) && m.step === 'open') {
+          m.step = 'max';
+        }
+        render();
+      });
+    });
+
+    stageBody.querySelectorAll('[data-m1-card]').forEach(card => {
+      card.addEventListener('click', () => {
+        const idx = Number(card.dataset.m1Card);
+        if (!m.opened[idx]) {
+          m.opened[idx] = true;
+          Sound.pop();
+          if (m.opened.every(Boolean) && m.step === 'open') m.step = 'max';
+          render();
+          return;
+        }
+        if (m.step === 'max') {
+          if (m.counts[idx] === 8) {
+            m.maxSelected = idx;
+            m.step = 'min';
+            m.feedback = 'ถูกต้อง! คนที่ 3 มีคุกกี้มากที่สุด (8 ชิ้น)';
+            Sound.chime();
+          } else {
+            m.feedback = 'ยังไม่ใช่จานที่มีมากที่สุด ลองเปรียบเทียบตัวเลขทั้ง 4 จานอีกครั้ง';
+            Sound.click();
+          }
+          render();
+        } else if (m.step === 'min') {
+          if (m.counts[idx] === 2) {
+            m.minSelected = idx;
+            m.step = 'done';
+            m.feedback = 'สังเกตว่าแต่ละคนได้คุกกี้ไม่เท่ากัน เราจะทำอย่างไรให้ทุกคนได้เท่ากัน?';
+            Sound.complete();
+          } else {
+            m.feedback = 'ยังไม่ใช่จานที่มีน้อยที่สุด ลองสังเกตตัวเลขที่น้อยที่สุดอีกครั้ง';
+            Sound.click();
+          }
+          render();
+        }
+      });
+    });
+  }
+
+  /* Mission 2: Equalize 4 Plates (20 cookies -> 5 each) */
+  function renderMission2() {
+    const m = state.m2;
+    const total = m.plates.reduce((a, b) => a + b, 0);
+    const equalized = m.plates.every(v => v === 5);
+    if (equalized && !m.done) {
+      m.done = true;
+      Sound.complete();
+    }
+
+    stageBody.innerHTML = `
+      <div class="mission-head">
+        <div>
+          <span class="mission-kicker">ภารกิจที่ 2</span>
+          <h2 class="mission-title">ทดลองแบ่งคุกกี้ให้เท่ากัน</h2>
+          <p class="mission-desc">ลากคุกกี้ (หรือแตะคุกกี้แล้วแตะจานปลายทาง) เพื่อแบ่งให้ทั้ง 4 คนได้รับเท่ากัน</p>
+        </div>
+        <div class="stat-pill">จำนวนรวมคงเดิม <strong>${total}</strong> ชิ้น</div>
+      </div>
+      ${renderHintBanner()}
+      ${renderInteractivePlates(m.plates, 10, equalized)}
+      ${equalized ? `
+        <div class="panel pink">
+          <p class="panel-title" style="color:var(--primary);">แบ่งคุกกี้ได้เท่ากันแล้ว! ทุกคนได้รับคนละ 5 ชิ้น</p>
+          <p style="margin:0 0 8px;font-size:14px;color:var(--text-muted);">สังเกตว่าจำนวนในแต่ละจานเปลี่ยนไป แต่จำนวนคุกกี้รวมทั้งหมดยังคงเท่าเดิม (20 ชิ้น)</p>
+          <div class="compare-grid">
+            <div class="compare-card">
+              <div class="compare-label">ก่อนแบ่ง (2, 4, 8, 6)</div>
+              <div class="mini-bars">
+                ${[2, 4, 8, 6].map((v, i) => `
+                  <div class="mini-bar-row">
+                    <span style="width:48px;">คนที่ ${i + 1}</span>
+                    <div class="mini-bar-bg"><div class="mini-bar-val" style="width:${(v / 10) * 100}%"></div></div>
+                    <span style="width:20px;text-align:right;">${v}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="compare-card after">
+              <div class="compare-label">หลังแบ่ง (5, 5, 5, 5)</div>
+              <div class="mini-bars">
+                ${[5, 5, 5, 5].map((v, i) => `
+                  <div class="mini-bar-row">
+                    <span style="width:48px;">คนที่ ${i + 1}</span>
+                    <div class="mini-bar-bg"><div class="mini-bar-val pink" style="width:${(v / 10) * 100}%"></div></div>
+                    <span style="width:20px;text-align:right;color:var(--primary);">${v}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      ` : `
+        <div class="panel">
+          <p style="margin:0;font-size:14px;color:var(--text-muted);">
+            ${state.selectedCookie !== null
+              ? `กำลังเลือกคุกกี้จาก <strong>${PEOPLE_NAMES[state.selectedCookie.plateIndex]}</strong> — แตะจานปลายทางเพื่อวาง`
+              : 'เคล็ดลับ: สังเกตความยาวของแถบสีใต้จาน เมื่อทุกจานเท่ากัน แถบจะยาวเท่ากันทุกใบ'}
+          </p>
+        </div>
+      `}
+    `;
+
+    attachCookieInteractions(m.plates, (from, to) => {
+      m.plates[from]--;
+      m.plates[to]++;
+      Sound.snap();
+      render();
+    }, 10);
+  }
+
+  /* Mission 3: Predict & Verify (5 plates, 30 cookies -> 6 each) */
+  function renderMission3() {
+    const m = state.m3;
+    const total = m.plates.reduce((a, b) => a + b, 0);
+    const equalized = m.phase === 'experiment' && m.plates.every(v => v === 6);
+    if (equalized && !m.done) {
+      m.done = true;
+      Sound.complete();
+    }
+
+    if (m.phase === 'predict') {
+      stageBody.innerHTML = `
+        <div class="mission-head">
+          <div>
+            <span class="mission-kicker">ภารกิจที่ 3</span>
+            <h2 class="mission-title">คาดการณ์ก่อนลงมือทดลอง</h2>
+            <p class="mission-desc">มีจานคุกกี้ 5 ใบ จำนวน 3, 5, 7, 9 และ 6 ชิ้น (รวมทั้งหมด 30 ชิ้น)</p>
+          </div>
+          <div class="stat-pill">รวมทั้งหมด <strong>30</strong> ชิ้น</div>
+        </div>
+        ${renderHintBanner()}
+        <div class="plates-grid cols-5">
+          ${[3, 5, 7, 9, 6].map((n, i) => `
+            <div class="plate-card">
+              <div class="person-row">${avatarSVG(i)}<span class="person-name">${PEOPLE_NAMES[i]}</span></div>
+              <div class="dish">${Array.from({ length: n }, () => cookieSVG(22)).join('')}</div>
+              <div class="cookie-count">${n} <span class="cookie-unit">ชิ้น</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${(n / 10) * 100}%"></div></div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="panel pink">
+          <p class="panel-title">หากแบ่งคุกกี้ให้ทุกคนได้รับเท่ากัน แต่ละคนจะได้รับกี่ชิ้น?</p>
+          <div class="choices-grid">
+            ${[4, 5, 6, 7].map(opt => `
+              <button type="button" class="choice-card ${m.prediction === opt ? 'selected' : ''}" data-predict="${opt}">
+                <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:3px;max-width:96px;">
+                  ${Array.from({ length: opt }, () => cookieSVG(20)).join('')}
+                </div>
+                <span>${opt} ชิ้น</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="action-row">
+            <span style="font-size:13px;color:var(--text-muted);">เลือกคำตอบที่คาดการณ์ไว้ก่อน แล้วไปลงมือแบ่งจริงเพื่อตรวจสอบ (ไม่หักคะแนน)</span>
+            <button class="btn btn-primary" id="btnStartExp" ${m.prediction === null ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>ทดลองแบ่ง →</button>
+          </div>
+        </div>
+      `;
+
+      stageBody.querySelectorAll('[data-predict]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          m.prediction = Number(btn.dataset.predict);
+          Sound.click();
+          render();
+        });
+      });
+
+      const startBtn = document.getElementById('btnStartExp');
+      if (startBtn) {
+        startBtn.addEventListener('click', () => {
+          if (m.prediction === null) return;
+          Sound.pop();
+          m.phase = 'experiment';
+          render();
+        });
+      }
+      return;
+    }
+
+    // Experiment phase
+    stageBody.innerHTML = `
+      <div class="mission-head">
+        <div>
+          <span class="mission-kicker">ภารกิจที่ 3 • ทดลองตรวจสอบ</span>
+          <h2 class="mission-title">แบ่งคุกกี้ทั้ง 5 จานให้เท่ากัน</h2>
+          <p class="mission-desc">คุณคาดการณ์ไว้ว่าคนละ <strong>${m.prediction} ชิ้น</strong> — ลองย้ายคุกกี้เพื่อตรวจสอบผลจริง</p>
+        </div>
+        <div class="stat-pill">รวมทั้งหมด <strong>${total}</strong> ชิ้น</div>
+      </div>
+      ${renderHintBanner()}
+      ${renderInteractivePlates(m.plates, 10, equalized)}
+      ${equalized ? `
+        <div class="panel pink">
+          <p class="panel-title" style="color:var(--primary);">ตรวจสอบสำเร็จ! ทุกคนได้รับคุกกี้คนละ 6 ชิ้น</p>
+          <p style="margin:0;font-size:14px;color:var(--text);">
+            คำตอบที่คุณคาดการณ์: <strong>${m.prediction} ชิ้น</strong> &nbsp;|&nbsp; ผลการทดลองจริง: <strong style="color:var(--primary);">6 ชิ้น</strong>
+            ${m.prediction === 6 ? ' — คาดการณ์ได้แม่นยำมาก!' : ' — การทดลองช่วยให้เราเห็นคำตอบที่แท้จริงได้อย่างชัดเจน'}
+          </p>
+        </div>
+      ` : `
+        <div class="action-row">
+          <button class="btn btn-secondary btn-sm" id="btnBackPredict">← เปลี่ยนคำตอบคาดการณ์</button>
+          <button class="btn btn-soft btn-sm" id="btnAutoM3">ช่วยจัดแบ่งให้เท่ากันอัตโนมัติ</button>
+        </div>
+      `}
+    `;
+
+    attachCookieInteractions(m.plates, (from, to) => {
+      m.plates[from]--;
+      m.plates[to]++;
+      Sound.snap();
+      render();
+    }, 10);
+
+    const backBtn = document.getElementById('btnBackPredict');
+    if (backBtn) {
+      backBtn.addEventListener('click', () => {
+        Sound.click();
+        m.phase = 'predict';
+        render();
+      });
+    }
+    const autoBtn = document.getElementById('btnAutoM3');
+    if (autoBtn) {
+      autoBtn.addEventListener('click', () => {
+        m.plates = [6, 6, 6, 6, 6];
+        m.done = true;
+        Sound.complete();
+        render();
+      });
+    }
+  }
+
+  /* Mission 4: When Total Cookies Change (Sandbox) */
+  function renderMission4() {
+    const m = state.m4;
+    const total = m.plates.reduce((a, b) => a + b, 0);
+    const scenarios = {
+      add: { title: 'เพิ่มคุกกี้ 4 ชิ้น', start: [9, 5, 5, 5], target: 6, expected: 'up', label: 'จาก 5 เป็น 6 ชิ้นต่อจาน' },
+      sub: { title: 'ลดคุกกี้ 4 ชิ้น', start: [1, 5, 5, 5], target: 4, expected: 'down', label: 'จาก 5 เป็น 4 ชิ้นต่อจาน' },
+      move: { title: 'ย้ายคุกกี้โดยจำนวนรวมเท่าเดิม', start: [8, 5, 2, 5], target: 5, expected: 'same', label: 'ยังได้รับจานละ 5 ชิ้นเท่าเดิม' }
+    };
+
+    const current = m.scenario ? scenarios[m.scenario] : null;
+    const isEqualized = current && m.plates.every(v => v === current.target);
+    if (isEqualized && !m.equalized) {
+      m.equalized = true;
+      m.completedScenarios[m.scenario] = true;
+      Sound.complete();
+    }
+
+    stageBody.innerHTML = `
+      <div class="mission-head">
+        <div>
+          <span class="mission-kicker">ภารกิจที่ 4</span>
+          <h2 class="mission-title">เมื่อจำนวนคุกกี้เปลี่ยนแปลง</h2>
+          <p class="mission-desc">เริ่มต้นจากคุกกี้ 4 จาน จานละ 5 ชิ้น (รวม 20 ชิ้น) เลือกสถานการณ์เพื่อทดลองและสังเกตผล</p>
+        </div>
+        <div class="stat-pill">รวมตอนนี้ <strong>${total}</strong> ชิ้น</div>
+      </div>
+      ${renderHintBanner()}
+
+      <div class="pill-group" style="margin-bottom:14px;">
+        ${Object.keys(scenarios).map(key => {
+          const doneMark = m.completedScenarios[key] ? ' ✓' : '';
+          const active = m.scenario === key;
+          return `<button type="button" class="btn btn-sm ${active ? 'btn-primary' : 'btn-secondary'}" data-scen="${key}">
+            ${scenarios[key].title}${doneMark}
+          </button>`;
+        }).join('')}
+      </div>
+
+      ${!current ? `
+        ${renderInteractivePlates([5, 5, 5, 5], 10, true)}
+        <div class="panel">
+          <p style="margin:0;font-size:14px;color:var(--text-muted);">กดเลือกปุ่มสถานการณ์ด้านบน 1 ปุ่ม เพื่อเริ่มการทดลอง</p>
+        </div>
+      ` : `
+        <div class="panel" style="margin-top:0;margin-bottom:14px;">
+          <p class="panel-title">สถานการณ์: ${current.title}</p>
+          <p style="margin:0 0 10px;font-size:14px;color:var(--text-muted);">คาดการณ์: เมื่อแบ่งให้เท่ากันอีกครั้ง แต่ละคนจะได้รับคุกกี้เป็นอย่างไร?</p>
+          <div class="pill-group">
+            ${[['up', 'เพิ่มขึ้น'], ['down', 'ลดลง'], ['same', 'เท่าเดิม']].map(([val, lbl]) => `
+              <button type="button" class="btn btn-sm ${m.prediction === val ? 'btn-primary' : 'btn-soft'}" data-m4-pred="${val}">${lbl}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        ${renderInteractivePlates(m.plates, 10, isEqualized)}
+
+        ${isEqualized ? `
+          <div class="panel pink">
+            <p class="panel-title" style="color:var(--primary);">ผลการทดลอง: ${current.label}</p>
+            <div class="compare-grid">
+              <div class="compare-card">
+                <div class="compare-label">เดิม (20 ชิ้น)</div>
+                <div class="mini-bar-row">
+                  <span>ต่อจาน</span>
+                  <div class="mini-bar-bg"><div class="mini-bar-val" style="width:50%"></div></div>
+                  <span>5 ชิ้น</span>
+                </div>
+              </div>
+              <div class="compare-card after">
+                <div class="compare-label">หลังทดลอง (${total} ชิ้น)</div>
+                <div class="mini-bar-row">
+                  <span>ต่อจาน</span>
+                  <div class="mini-bar-bg"><div class="mini-bar-val pink" style="width:${(current.target / 10) * 100}%"></div></div>
+                  <span style="color:var(--primary);">${current.target} ชิ้น</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        ` : `
+          <div class="action-row">
+            <span style="font-size:13px;color:var(--text-muted);">ลองลาก/แตะแบ่งคุกกี้ให้เท่ากัน หรือกดปุ่มจัดแบ่งอัตโนมัติ</span>
+            <button type="button" class="btn btn-soft btn-sm" id="btnAutoM4">จัดแบ่งให้เท่ากันอัตโนมัติ</button>
+          </div>
+        `}
+      `}
+    `;
+
+    stageBody.querySelectorAll('[data-scen]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.scen;
+        Sound.pop();
+        m.scenario = key;
+        m.prediction = null;
+        m.plates = [...scenarios[key].start];
+        m.target = scenarios[key].target;
+        m.equalized = false;
+        state.selectedCookie = null;
+        render();
+      });
+    });
+
+    stageBody.querySelectorAll('[data-m4-pred]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m.prediction = btn.dataset.m4Pred;
+        Sound.click();
+        render();
+      });
+    });
+
+    if (current) {
+      attachCookieInteractions(m.plates, (from, to) => {
+        m.plates[from]--;
+        m.plates[to]++;
+        Sound.snap();
+        render();
+      }, 10);
+
+      const autoBtn = document.getElementById('btnAutoM4');
+      if (autoBtn) {
+        autoBtn.addEventListener('click', () => {
+          m.plates = [current.target, current.target, current.target, current.target];
+          m.equalized = true;
+          m.completedScenarios[m.scenario] = true;
+          Sound.complete();
+          render();
+        });
+      }
+    }
+  }
+
+  /* Mission 5: When Number of People Changes (24 cookies fixed) */
+  function renderMission5() {
+    const m = state.m5;
+    const targetPerPerson = 24 / m.people;
+    const equalized = m.plates.every(v => v === targetPerPerson);
+
+    stageBody.innerHTML = `
+      <div class="mission-head">
+        <div>
+          <span class="mission-kicker">ภารกิจที่ 5</span>
+          <h2 class="mission-title">เมื่อจำนวนคนเปลี่ยนแปลง</h2>
+          <p class="mission-desc">มีคุกกี้ทั้งหมด 24 ชิ้นเท่าเดิม ลองเปลี่ยนจำนวนคนแล้วกระจายคุกกี้ให้เท่ากัน</p>
+        </div>
+        <div class="stat-pill">คุกกี้คงเดิม <strong>24</strong> ชิ้น</div>
+      </div>
+      ${renderHintBanner()}
+
+      <div class="action-row" style="margin-top:0;margin-bottom:14px;">
+        <div class="pill-group">
+          ${[3, 4, 6].map(p => `
+            <button type="button" class="btn btn-sm ${m.people === p ? 'btn-primary' : 'btn-secondary'}" data-people="${p}">
+              ${p} คน ${m.testedCounts[p] ? '✓' : ''}
+            </button>
+          `).join('')}
+        </div>
+        <button type="button" class="btn btn-soft btn-sm" id="btnDistribute" ${m.distributing ? 'disabled' : ''}>
+          ${equalized ? 'กระจายใหม่ทีละชิ้น' : 'ทดลองกระจายคุกกี้ทีละชิ้น'}
+        </button>
+      </div>
+
+      ${renderInteractivePlates(m.plates, 10, equalized)}
+
+      <div class="panel ${m.done ? 'pink' : ''}">
+        <p class="panel-title">เมื่อมีคุกกี้จำนวนเท่าเดิม (24 ชิ้น) แต่มีคนเพิ่มขึ้น จำนวนคุกกี้ที่แต่ละคนได้รับจะเป็นอย่างไร?</p>
+        <div class="choices-grid" style="grid-template-columns:repeat(3,1fr);">
+          ${[['up', 'เพิ่มขึ้น'], ['down', 'ลดลง'], ['same', 'เท่าเดิม']].map(([val, lbl]) => {
+            let cls = '';
+            if (m.answer === val) cls = val === 'down' ? 'correct' : 'wrong';
+            return `<button type="button" class="choice-card ${cls}" data-m5-ans="${val}">${lbl}</button>`;
+          }).join('')}
+        </div>
+        ${m.feedback ? `<p style="margin:6px 0 0;font-size:14px;color:${m.done ? 'var(--primary)' : '#B91C1C'};font-weight:600;">${m.feedback}</p>` : ''}
+        ${m.done ? `
+          <div class="mini-bars" style="margin-top:12px;">
+            ${[[3, 8], [4, 6], [6, 4]].map(([p, each]) => `
+              <div class="mini-bar-row">
+                <span style="width:52px;">${p} คน</span>
+                <div class="mini-bar-bg"><div class="mini-bar-val pink" style="width:${(each / 10) * 100}%"></div></div>
+                <span style="width:60px;text-align:right;color:var(--primary);">คนละ ${each} ชิ้น</span>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+      </div>
+    `;
+
+    stageBody.querySelectorAll('[data-people]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        clearTimers();
+        const p = Number(btn.dataset.people);
+        m.people = p;
+        const each = 24 / p;
+        m.plates = Array.from({ length: p }, () => each);
+        m.testedCounts[p] = true;
+        Sound.pop();
+        render();
+      });
+    });
+
+    document.getElementById('btnDistribute').addEventListener('click', () => {
+      clearTimers();
+      m.distributing = true;
+      m.plates = Array.from({ length: m.people }, () => 0);
+      let placed = 0;
+      render();
+      m5Timer = setInterval(() => {
+        if (placed >= 24) {
+          clearTimers();
+          m.testedCounts[m.people] = true;
+          Sound.chime();
+          render();
+          return;
+        }
+        m.plates[placed % m.people]++;
+        placed++;
+        if (placed % m.people === 0) Sound.snap();
+        render();
+      }, 65);
+    });
+
+    attachCookieInteractions(m.plates, (from, to) => {
+      m.plates[from]--;
+      m.plates[to]++;
+      Sound.snap();
+      render();
+    }, 10);
+
+    stageBody.querySelectorAll('[data-m5-ans]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.m5Ans;
+        m.answer = val;
+        if (val === 'down') {
+          m.done = true;
+          m.feedback = 'ถูกต้อง! เมื่อแบ่งให้คนมากขึ้น (3 → 4 → 6 คน) แต่ละคนจะได้รับคุกกี้ลดลง (8 → 6 → 4 ชิ้น)';
+          Sound.complete();
+        } else {
+          m.feedback = 'ลองเปรียบเทียบ 3 คน (คนละ 8 ชิ้น) กับ 6 คน (คนละ 4 ชิ้น) แล้วเลือกใหม่อีกครั้ง';
+          Sound.click();
+        }
+        render();
+      });
+    });
+  }
+
+  /* Mission 6: Concept Check (3 Questions) */
+  function renderMission6() {
+    const m = state.m6;
+    const questions = [
+      {
+        q: 'เมื่อย้ายคุกกี้ระหว่างจานโดยไม่เพิ่มหรือลดคุกกี้ จำนวนคุกกี้ทั้งหมดจะเป็นอย่างไร?',
+        options: ['เพิ่มขึ้น', 'ลดลง', 'เท่าเดิม'],
+        correct: 'เท่าเดิม',
+        explain: 'การย้ายคุกกี้ระหว่างจานเป็นการเปลี่ยนตำแหน่งเท่านั้น ไม่มีคุกกี้เพิ่มหรือหายไป จำนวนรวมจึงเท่าเดิม'
+      },
+      {
+        q: 'หากมีจำนวนคนเท่าเดิม แต่เพิ่มจำนวนคุกกี้ทั้งหมด เมื่อแบ่งเท่ากัน แต่ละคนจะได้รับคุกกี้อย่างไร?',
+        options: ['มากขึ้น', 'น้อยลง', 'เท่าเดิม'],
+        correct: 'มากขึ้น',
+        explain: 'เมื่อจำนวนคนเท่าเดิมแต่มีคุกกี้ให้แบ่งมากขึ้น แต่ละคนจึงได้รับส่วนแบ่งมากขึ้น'
+      },
+      {
+        q: 'หากมีจำนวนคุกกี้ทั้งหมดเท่าเดิม แต่เพิ่มจำนวนคน เมื่อแบ่งเท่ากัน แต่ละคนจะได้รับคุกกี้อย่างไร?',
+        options: ['มากขึ้น', 'น้อยลง', 'เท่าเดิม'],
+        correct: 'น้อยลง',
+        explain: 'เมื่อต้องแบ่งคุกกี้จำนวนเดิมให้คนมากขึ้น ส่วนแบ่งของแต่ละคนจึงน้อยลง'
+      }
+    ];
+
+    const qi = m.qIndex;
+    const item = questions[qi];
+    const answeredCorrect = m.answers[qi] === item.correct;
+    const allDone = questions.every((it, idx) => m.answers[idx] === it.correct);
+    if (allDone && !m.done) {
+      m.done = true;
+      Sound.complete();
+    }
+
+    stageBody.innerHTML = `
+      <div class="mission-head">
+        <div>
+          <span class="mission-kicker">ภารกิจที่ 6 • ข้อที่ ${qi + 1} จาก 3</span>
+          <h2 class="mission-title">สำรวจสิ่งที่ค้นพบ</h2>
+          <p class="mission-desc">เลือกคำตอบจากการสังเกตผลการทดลองที่ผ่านมา</p>
+        </div>
+        <div class="pill-group">
+          ${[0, 1, 2].map(idx => `
+            <button type="button" class="btn btn-sm ${idx === qi ? 'btn-primary' : m.answers[idx] === questions[idx].correct ? 'btn-soft' : 'btn-secondary'}" data-qtab="${idx}">
+              ข้อ ${idx + 1}${m.answers[idx] === questions[idx].correct ? ' ✓' : ''}
+            </button>
+          `).join('')}
+        </div>
+      </div>
+      ${renderHintBanner()}
+
+      <div class="panel ${answeredCorrect ? 'pink' : ''}" style="margin-top:0;">
+        <p class="panel-title" style="font-size:17px;">${item.q}</p>
+        <div class="choices-grid" style="grid-template-columns:repeat(3,1fr);">
+          ${item.options.map(opt => {
+            let cls = '';
+            if (m.answers[qi] === opt) cls = opt === item.correct ? 'correct' : 'wrong';
+            return `<button type="button" class="choice-card ${cls}" data-m6-opt="${opt}">${opt}</button>`;
+          }).join('')}
+        </div>
+
+        ${answeredCorrect ? `
+          <p style="margin:10px 0 0;font-size:14px;color:var(--primary);font-weight:600;">ถูกต้อง! ${item.explain}</p>
+          ${qi < 2 ? `<div style="margin-top:12px;"><button type="button" class="btn btn-primary btn-sm" id="btnNextQ">ไปข้อถัดไป →</button></div>` : ''}
+        ` : m.answers[qi] !== null ? `
+          <p style="margin:10px 0 0;font-size:14px;color:#B91C1C;font-weight:600;">ยังไม่ตรง ลองนึกถึงผลการทดลองแล้วเลือกใหม่อีกครั้ง</p>
+          ${m.wrongAttempts[qi] >= 2 ? `
+            <div style="margin-top:10px;">
+              <button type="button" class="btn btn-soft btn-sm" id="btnShowExplain">ดูคำอธิบาย</button>
+              ${m.showExplain[qi] ? `<p style="margin:8px 0 0;font-size:14px;color:var(--text);">${item.explain} (คำตอบคือ <strong>${item.correct}</strong>)</p>` : ''}
+            </div>
+          ` : ''}
+        ` : ''}
+      </div>
+    `;
+
+    stageBody.querySelectorAll('[data-qtab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m.qIndex = Number(btn.dataset.qtab);
+        Sound.click();
+        render();
+      });
+    });
+
+    stageBody.querySelectorAll('[data-m6-opt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const opt = btn.dataset.m6Opt;
+        m.answers[qi] = opt;
+        if (opt === item.correct) {
+          Sound.chime();
+        } else {
+          m.wrongAttempts[qi]++;
+          Sound.click();
+        }
+        render();
+      });
+    });
+
+    const nextQBtn = document.getElementById('btnNextQ');
+    if (nextQBtn) {
+      nextQBtn.addEventListener('click', () => {
+        m.qIndex = qi + 1;
+        Sound.click();
+        render();
+      });
+    }
+
+    const expBtn = document.getElementById('btnShowExplain');
+    if (expBtn) {
+      expBtn.addEventListener('click', () => {
+        m.showExplain[qi] = true;
+        Sound.click();
+        render();
+      });
+    }
+  }
+
+  /* Screen 7: Summary (Thought-provoking question removed) */
+  function renderSummary() {
+    stageBody.innerHTML = `
+      <div style="max-width:720px;margin:0 auto;">
+        <div style="text-align:center;margin-bottom:18px;">
+          <span class="mission-kicker">สรุปผลการสำรวจ</span>
+          <h2 class="mission-title" style="font-size:26px;">สิ่งที่ค้นพบจากการทดลอง</h2>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-card">
+            <div class="compare-label">ก่อนแบ่ง (2, 4, 8, 6 ชิ้น)</div>
+            <div class="mini-bars">
+              ${[2, 4, 8, 6].map((v, i) => `
+                <div class="mini-bar-row">
+                  <span style="width:48px;">คนที่ ${i + 1}</span>
+                  <div class="mini-bar-bg"><div class="mini-bar-val" style="width:${(v / 10) * 100}%"></div></div>
+                  <span style="width:22px;text-align:right;">${v}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="compare-card after">
+            <div class="compare-label">หลังแบ่งเท่ากัน (5, 5, 5, 5 ชิ้น)</div>
+            <div class="mini-bars">
+              ${[5, 5, 5, 5].map((v, i) => `
+                <div class="mini-bar-row">
+                  <span style="width:48px;">คนที่ ${i + 1}</span>
+                  <div class="mini-bar-bg"><div class="mini-bar-val pink" style="width:${(v / 10) * 100}%"></div></div>
+                  <span style="width:22px;text-align:right;color:var(--primary);">${v}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <ul class="discovery-list">
+          <li><span class="check-dot">✓</span><span>การย้ายสิ่งของระหว่างกลุ่มไม่ทำให้จำนวนรวมเปลี่ยนแปลง</span></li>
+          <li><span class="check-dot">✓</span><span>การแบ่งสิ่งของทั้งหมดให้เท่ากันช่วยให้ทุกกลุ่มได้รับจำนวนเท่ากัน</span></li>
+          <li><span class="check-dot">✓</span><span>เมื่อจำนวนกลุ่มคงเดิม การเปลี่ยนแปลงจำนวนรวมส่งผลต่อจำนวนที่ได้รับเมื่อแบ่งเท่ากัน</span></li>
+          <li><span class="check-dot">✓</span><span>เมื่อจำนวนรวมคงเดิม การเพิ่มจำนวนกลุ่มทำให้แต่ละกลุ่มได้รับจำนวนลดลง</span></li>
+        </ul>
+
+        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+          <button class="btn btn-secondary" id="btnReplay">เล่นอีกครั้ง</button>
+          <button class="btn btn-primary" id="btnFinish">เสร็จสิ้นกิจกรรม</button>
+        </div>
+        <div class="toast ${state.finished ? 'show' : ''}" id="finishToast">
+          บันทึกการเสร็จสิ้นกิจกรรม Sharing Lab เรียบร้อยแล้ว สามารถไปยังบทเรียนขั้นถัดไปได้เลย
+        </div>
+      </div>
+    `;
+
+    document.getElementById('btnReplay').addEventListener('click', () => {
+      Sound.click();
+      clearTimers();
+      state = createInitialState();
+      goToScreen(0);
+    });
+
+    document.getElementById('btnFinish').addEventListener('click', () => {
+      Sound.complete();
+      state.finished = true;
+      try {
+        window.parent.postMessage({ type: 'SATI_ACTIVITY_COMPLETE', activity: 'sharing-lab-b1' }, '*');
+      } catch (e) {}
+      render();
+    });
+  }
+
+  /* ---------------- Main Render ---------------- */
+  function render() {
+    updateChrome();
+    switch (state.screen) {
+      case 0: renderStart(); break;
+      case 1: renderMission1(); break;
+      case 2: renderMission2(); break;
+      case 3: renderMission3(); break;
+      case 4: renderMission4(); break;
+      case 5: renderMission5(); break;
+      case 6: renderMission6(); break;
+      case 7: renderSummary(); break;
+    }
+  }
+
+  /* ---------------- Static Control Listeners ---------------- */
+  btnPrev.addEventListener('click', () => {
+    Sound.click();
+    goToScreen(state.screen - 1);
+  });
+
+  btnNext.addEventListener('click', () => {
+    Sound.click();
+    goToScreen(state.screen + 1);
+  });
+
+  btnHint.addEventListener('click', () => {
+    Sound.click();
+    state.showHint = !state.showHint;
+    render();
+  });
+
+  btnResetMission.addEventListener('click', () => {
+    Sound.click();
+    clearTimers();
+    const fresh = createInitialState();
+    const s = state.screen;
+    if (s === 1) state.m1 = fresh.m1;
+    if (s === 2) state.m2 = fresh.m2;
+    if (s === 3) state.m3 = fresh.m3;
+    if (s === 4) state.m4 = fresh.m4;
+    if (s === 5) state.m5 = fresh.m5;
+    if (s === 6) state.m6 = fresh.m6;
+    state.selectedCookie = null;
+    render();
+  });
+
+  btnSound.addEventListener('click', () => {
+    const on = Sound.toggle();
+    soundIconOn.style.display = on ? 'block' : 'none';
+    soundIconOff.style.display = on ? 'none' : 'block';
+    if (on) Sound.click();
+  });
+
+  btnFullscreen.addEventListener('click', () => {
+    Sound.click();
+    try {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+      } else {
+        document.exitFullscreen();
+      }
+    } catch (e) {}
+  });
+
+  // Initial boot
+  render();
+})();
+</script>
+</body>
+</html>
